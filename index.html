@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0b0e" />
+  <title>Should I Bunk This Lecture? — Attendance Strategist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #ffb800;
+      --bg-screen: #5ce1ff;
+      --ink: #0b0b0e;
+      --text-on-screen: #0b0b0e;
+      --card-bg: #ffffff;
+      --card-ink: #0b0b0e;
+      --card-muted: #475569;
+      --dark-card: #121318;
+      --dark-tile: #1b1d25;
+      --white: #ffffff;
+      --safe: #00e664;
+      --warn: #ffb800;
+      --danger: #ff3b30;
+      --purple: #9d74ff;
+      --pill-accent: #5ce1ff;
+      --font-display: 'Archivo Black', 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --border: 2.5px solid var(--ink);
+      --shadow-sm: 0 3px 0 var(--ink);
+      --shadow-md: 0 4px 0 var(--ink);
+    }
+
+    /* Student-selectable Themes */
+    html[data-theme="cyan"] {
+      --bg-outer: #ffb800;
+      --bg-screen: #5ce1ff;
+      --pill-accent: #5ce1ff;
+    }
+
+    html[data-theme="orange"] {
+      --bg-outer: #5ce1ff;
+      --bg-screen: #ff5c28;
+      --pill-accent: #ff9c7a;
+    }
+
+    html[data-theme="lime"] {
+      --bg-outer: #a77bff;
+      --bg-screen: #00f562;
+      --pill-accent: #7affaf;
+    }
+
+    html[data-theme="violet"] {
+      --bg-outer: #00f562;
+      --bg-screen: #a77bff;
+      --pill-accent: #cdb3ff;
+    }
+
+    html[data-theme="gold"] {
+      --bg-outer: #0b0b0e;
+      --bg-screen: #ffd426;
+      --pill-accent: #ffe67a;
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #090a0f;
+      --bg-screen: #161822;
+      --text-on-screen: #f8fafc;
+      --ink: #000000;
+      --card-bg: #202433;
+      --card-ink: #f8fafc;
+      --card-muted: #94a3b8;
+      --pill-accent: #5ce1ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: var(--bg-outer);
+      color: var(--text-on-screen);
+      font-family: var(--font-body);
+      transition: background 0.25s ease;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px 16px 28px;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-screen);
+      border: 4px solid var(--ink);
+      border-radius: 30px;
+      box-shadow: 0 12px 0 var(--ink);
+      padding: 16px 15px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      transition: background 0.25s ease, color 0.25s ease, max-width 0.25s ease;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 0;
+        background: var(--bg-screen);
+      }
+      .phone-frame {
+        max-width: 100%;
+        min-height: 100dvh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 14px 14px 56px;
+      }
+    }
+
+    @media (min-width: 860px) {
+      body {
+        padding: 26px 24px 36px;
+        align-items: center;
+      }
+      .phone-frame {
+        max-width: 1040px;
+        border-radius: 32px;
+        padding: 22px 24px 26px;
+        gap: 16px;
+      }
+    }
+
+    /* Siren & Shake FX */
+    .siren-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0;
+      background: radial-gradient(circle at center, transparent 30%, rgba(255, 59, 48, 0.58) 100%);
+    }
+
+    .siren-overlay.active {
+      animation: sirenPulse 0.42s ease-in-out 3;
+    }
+
+    @keyframes sirenPulse {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px) rotate(-0.6deg); }
+      40% { transform: translateX(6px) rotate(0.6deg); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Top Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .avatar-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--white);
+      color: #0b0b0e;
+      border: var(--border);
+      box-shadow: 0 2px 0 var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .profile-label {
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .hdr-icon-btn {
+      height: 32px;
+      padding: 0 7px;
+      border-radius: 10px;
+      border: var(--border);
+      background: var(--white);
+      color: #0b0b0e;
+      box-shadow: 0 2px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hdr-icon-btn.active-btn {
+      background: #0b0b0e;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .hdr-icon-btn.active-btn {
+      background: var(--purple);
+      color: #0b0b0e;
+    }
+
+    .hdr-icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .hdr-icon-btn.muted {
+      opacity: 0.65;
+    }
+
+    .theme-dot-preview {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid #0b0b0e;
+      background: var(--bg-screen);
+    }
+
+    /* Quick Mode Bar (University vs School) */
+    .mode-switch-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(11, 11, 14, 0.14);
+      padding: 4px;
+      border-radius: 14px;
+      border: 2px solid var(--ink);
+    }
+
+    html[data-theme="dark"] .mode-switch-bar {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mode-pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-on-screen);
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .mode-pill-btn.active {
+      background: var(--white);
+      color: #0b0b0e;
+      border: 2px solid #0b0b0e;
+      box-shadow: 0 2px 0 #0b0b0e;
+    }
+
+    /* Theme Picker Bar */
+    .theme-drawer {
+      display: none;
+      background: var(--card-bg);
+      color: var(--card-ink);
+      border: var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 10px 11px;
+      animation: popIn 0.16s ease;
+    }
+
+    .theme-drawer.open {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .theme-drawer-title {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .theme-chip {
+      border: 2px solid var(--ink);
+      background: #f8fafc;
+      color: #0b0b0e;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-chip.active {
+      background: #0b0b0e;
+      color: #ffffff;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.4);
+    }
+
+    html[data-theme="dark"] .theme-chip.active {
+      background: #5ce1ff;
+      color: #0b0b0e;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid #0b0b0e;
+      flex-shrink: 0;
+    }
+
+    /* Views (Main Calculator vs How It's Calculated Page) */
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .view-section.active {
+      display: flex;
+      animation: popIn 0.18s ease;
+    }
+
+    .desktop-two-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 860px) {
+      .desktop-two-col {
+        display: grid;
+        grid-template-columns: 1.06fr 0.94fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .col-stack {
+        gap: 14px;
+      }
+      .theme-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .giant-verdict {
+        font-size: 1.95rem;
+      }
+      .arcade-card {
+        padding: 18px;
+      }
+      .hdr-icon-btn {
+        height: 36px;
+        padding: 0 11px;
+        font-size: 0.76rem;
+      }
+      .profile-label {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* Hero Verdict Block */
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .giant-verdict {
+      font-family: var(--font-display);
+      font-size: 1.56rem;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+
+    .triple-stats {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+      gap: 14px;
+    }
+
+    .t-stat-num {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      line-height: 1.1;
+    }
+
+    .t-stat-lbl {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    .pct-badge-box {
+      width: 82px;
+      height: 82px;
+      border-radius: 16px;
+      background: var(--dark-card);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .pct-badge-num {
+      font-family: var(--font-display);
+      font-size: 1.16rem;
+      line-height: 1;
+    }
+
+    .pct-badge-num.safe { color: var(--safe); }
+    .pct-badge-num.warn { color: var(--warn); }
+    .pct-badge-num.danger { color: var(--danger); }
+
+    .pct-badge-tag {
+      font-size: 0.56rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    /* Subject / Term Pills */
+    .subject-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .subject-pill {
+      border: 2px solid var(--ink);
+      background: var(--white);
+      color: #0b0b0e;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 0 var(--ink);
+      transition: transform 0.1s ease;
+    }
+
+    .subject-pill:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .subject-pill.active {
+      background: #0b0b0e;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .subject-pill.active {
+      background: var(--pill-accent);
+      color: #0b0b0e;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.5px solid #0b0b0e;
+    }
+
+    .subject-pill.active .dot {
+      border-color: var(--white);
+    }
+
+    html[data-theme="dark"] .subject-pill.active .dot {
+      border-color: #0b0b0e;
+    }
+
+    .dot.safe { background: var(--safe); }
+    .dot.warn { background: var(--warn); }
+    .dot.danger { background: var(--danger); }
+
+    .add-pill-btn {
+      border: 2px dashed currentColor;
+      background: rgba(255, 255, 255, 0.35);
+      color: var(--text-on-screen);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Dark Arcade Grid Card */
+    .arcade-card {
+      position: relative;
+      background-color: var(--dark-card);
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      padding: 14px;
+      color: var(--white);
+      touch-action: pan-y;
+      user-select: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .arcade-card.dragging {
+      transition: none;
+    }
+
+    .swipe-stamp {
+      position: absolute;
+      top: 14px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+      border: 3px solid #0b0b0e;
+    }
+
+    .stamp-attend {
+      left: 14px;
+      background: var(--safe);
+      color: #0b0b0e;
+      transform: rotate(-10deg);
+    }
+
+    .stamp-bunk {
+      right: 14px;
+      background: var(--danger);
+      color: #ffffff;
+      transform: rotate(10deg);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-subject-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .card-subject-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .edit-sub-btn {
+      border: 1.5px solid rgba(255,255,255,0.28);
+      background: var(--dark-tile);
+      color: var(--white);
+      border-radius: 8px;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .status-badge {
+      font-family: var(--font-display);
+      font-size: 0.64rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 2px solid #0b0b0e;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .status-badge.safe { background: var(--safe); color: #0b0b0e; }
+    .status-badge.warn { background: var(--warn); color: #0b0b0e; }
+    .status-badge.danger { background: var(--danger); color: #ffffff; }
+
+    /* Arcade Segmented Block Meter */
+    .block-meter {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .meter-block {
+      height: 16px;
+      border-radius: 4px;
+      background: var(--dark-tile);
+      border: 1.5px solid #2b2f3d;
+      transition: background 0.2s ease;
+    }
+
+    .meter-block.lit-safe {
+      background: var(--safe);
+      border-color: #7affaf;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25);
+    }
+
+    .meter-block.lit-warn {
+      background: var(--warn);
+      border-color: #ffe066;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25);
+    }
+
+    .meter-block.lit-danger {
+      background: var(--danger);
+      border-color: #ff857d;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25);
+    }
+
+    .meter-block.target-mark {
+      outline: 2px solid var(--white);
+      outline-offset: 1px;
+    }
+
+    .card-verdict-sub {
+      margin: 0 0 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #e2e8f0;
+    }
+
+    .swipe-cue {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* Chunky Arcade Control Row */
+    .arcade-controls {
+      display: grid;
+      grid-template-columns: 1.35fr 0.7fr 0.7fr 1.35fr;
+      gap: 7px;
+    }
+
+    .arc-btn {
+      height: 44px;
+      border: var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.1s ease;
+    }
+
+    .arc-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .arc-btn.bunk { background: #ff541f; color: #ffffff; }
+    .arc-btn.nav { background: var(--white); color: #0b0b0e; font-size: 0.95rem; }
+    .arc-btn.attend { background: #00f562; color: #0b0b0e; }
+
+    /* Neobrutalist White Cards */
+    .neo-card {
+      background: var(--card-bg);
+      color: var(--card-ink);
+      border: var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      padding: 13px 14px;
+    }
+
+    .whatif-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .neo-title {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .neo-sub {
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--card-muted);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider-toggle {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: #e2e8f0;
+      border: 2.5px solid #0b0b0e;
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    .slider-toggle::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 2.5px;
+      border-radius: 50%;
+      background: #0b0b0e;
+      transition: 0.2s ease;
+    }
+
+    .switch input:checked + .slider-toggle {
+      background: #ff541f;
+    }
+
+    .switch input:checked + .slider-toggle::before {
+      transform: translateX(23px);
+      background: #ffffff;
+    }
+
+    .whatif-drawer {
+      display: none;
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 2px dashed #cbd5e1;
+    }
+
+    .whatif-drawer.open {
+      display: block;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-chip {
+      border: 2px solid #0b0b0e;
+      background: #f1f5f9;
+      color: #0b0b0e;
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .preset-chip.active {
+      background: #ffb800;
+      box-shadow: 0 2px 0 #0b0b0e;
+    }
+
+    .impact-banner {
+      border: 2px solid #0b0b0e;
+      border-radius: 12px;
+      padding: 9px 11px;
+      background: #f8fafc;
+      color: #0b0b0e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .impact-nums {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+    }
+
+    .impact-desc {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 1px;
+    }
+
+    /* Sliders */
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .control-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .stepper-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid #0b0b0e;
+      background: #f1f5f9;
+      color: #0b0b0e;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-btn:active {
+      background: #ffb800;
+    }
+
+    .val-tag {
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      min-width: 44px;
+      text-align: center;
+      padding: 2px 6px;
+      border-radius: 8px;
+      border: 2px solid #0b0b0e;
+      background: var(--pill-accent);
+      color: #0b0b0e;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      border: 2px solid #0b0b0e;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffb800;
+      border: 2.5px solid #0b0b0e;
+      box-shadow: 0 2px 0 #0b0b0e;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffb800;
+      border: 2.5px solid #0b0b0e;
+      box-shadow: 0 2px 0 #0b0b0e;
+    }
+
+    .req-chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .req-chip {
+      border: 2px solid #0b0b0e;
+      background: #f8fafc;
+      color: #0b0b0e;
+      border-radius: 8px;
+      padding: 4px 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .req-chip.active {
+      background: var(--purple);
+      box-shadow: 0 2px 0 #0b0b0e;
+    }
+
+    /* Footer Actions */
+    .footer-cta-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .purple-pill-cta {
+      flex: 1;
+      border: var(--border);
+      background: var(--purple);
+      color: #0b0b0e;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      padding: 11px 14px;
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .reset-pill-btn {
+      border: var(--border);
+      background: var(--white);
+      color: #0b0b0e;
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      padding: 0 14px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .purple-pill-cta:active,
+    .reset-pill-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    /* FORMULA & HOW IT'S CALCULATED PAGE */
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-btn {
+      border: var(--border);
+      background: var(--white);
+      color: #0b0b0e;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      padding: 8px 12px;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .back-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .formula-box {
+      background: var(--dark-card);
+      color: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .formula-pill {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--pill-accent);
+      color: #0b0b0e;
+      border: 2px solid #0b0b0e;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+    }
+
+    .formula-eq {
+      background: var(--dark-tile);
+      border: 1.5px solid #2b2f3d;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .formula-eq code {
+      color: var(--safe);
+      font-family: var(--font-body);
+      font-weight: 700;
+    }
+
+    .formula-live-example {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .option-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .opt-tile {
+      border: 2.5px solid #0b0b0e;
+      background: #f8fafc;
+      color: #0b0b0e;
+      border-radius: 14px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .opt-tile.active {
+      background: var(--safe);
+      box-shadow: 0 3px 0 #0b0b0e;
+    }
+
+    .opt-tile-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .opt-tile-desc {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.25;
+    }
+
+    .grace-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-90px);
+      background: #0b0b0e;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      z-index: 70;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 11, 14, 0.72);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border: 3px solid #0b0b0e;
+      border-radius: 20px;
+      box-shadow: 0 8px 0 #0b0b0e;
+      padding: 18px;
+      color: #0b0b0e;
+    }
+
+    .modal h3 {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 1rem;
+      margin: 0 0 10px;
+    }
+
+    .modal input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2.5px solid #0b0b0e;
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .m-btn {
+      border: 2px solid #0b0b0e;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #0b0b0e;
+    }
+
+    .m-btn.del { background: var(--danger); color: #ffffff; margin-right: auto; }
+    .m-btn.cancel { background: #e2e8f0; color: #0b0b0e; }
+    .m-btn.save { background: #00f562; color: #0b0b0e; }
+  </style>
+</head>
+<body>
+  <div id="siren-overlay" class="siren-overlay"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="phone-frame" id="phone-frame">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="profile-pill">
+        <div class="avatar-circle" id="header-avatar">😎</div>
+        <div class="profile-label" id="header-rank-label">BUNK MASTER (SAFE)</div>
+      </div>
+      <div class="header-icons">
+        <button id="formula-page-btn" class="hdr-icon-btn" type="button" title="How Attendance Is Calculated & Formula">
+          <span>🧮</span>
+          <span>FORMULA</span>
+        </button>
+        <button id="theme-toggle-btn" class="hdr-icon-btn" type="button" title="Change Theme" aria-label="Change Theme">
+          <span class="theme-dot-preview"></span>
+          <span>THEME</span>
+        </button>
+        <button id="sound-toggle" class="hdr-icon-btn" type="button" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">🔊</button>
+        <button id="fx-test-btn" class="hdr-icon-btn" type="button" title="Trigger Alert/Confetti FX" aria-label="Trigger Vibe Check FX">⚡</button>
+      </div>
+    </header>
+
+    <!-- Collapsible Student Theme Picker -->
+    <section class="theme-drawer" id="theme-drawer" aria-label="Choose theme">
+      <div class="theme-drawer-title">🎨 Pick Your Vibe</div>
+      <div class="theme-grid" id="theme-grid">
+        <button type="button" class="theme-chip active" data-theme="cyan"><span class="swatch" style="background:#5ce1ff;"></span>Cyan</button>
+        <button type="button" class="theme-chip" data-theme="orange"><span class="swatch" style="background:#ff5c28;"></span>Orange</button>
+        <button type="button" class="theme-chip" data-theme="lime"><span class="swatch" style="background:#00f562;"></span>Lime</button>
+        <button type="button" class="theme-chip" data-theme="violet"><span class="swatch" style="background:#a77bff;"></span>Violet</button>
+        <button type="button" class="theme-chip" data-theme="gold"><span class="swatch" style="background:#ffd426;"></span>Gold</button>
+        <button type="button" class="theme-chip" data-theme="dark"><span class="swatch" style="background:#161822;"></span>Dark</button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: MAIN CALCULATOR PAGE -->
+    <div class="view-section active" id="view-main">
+      <!-- Quick Mode Switcher (University by Classes vs School by Days) -->
+      <div class="mode-switch-bar" role="group" aria-label="Attendance counting mode">
+        <button type="button" class="mode-pill-btn active" data-mode="university">🎓 University (Classes)</button>
+        <button type="button" class="mode-pill-btn" data-mode="school">🏫 School (Days)</button>
+      </div>
+
+      <div class="desktop-two-col">
+        <!-- Left Column: Verdict, Subjects, Arcade Swipe Card & Controls -->
+        <div class="col-stack">
+          <!-- Hero Verdict Block -->
+          <section class="hero-top">
+            <div class="hero-left">
+              <h1 class="giant-verdict" id="giant-verdict">SAFE: YOU CAN BUNK 5 CLASSES</h1>
+              <div class="triple-stats">
+                <div>
+                  <div class="t-stat-num" id="stat-safe-count">3/4</div>
+                  <div class="t-stat-lbl" id="lbl-stat-1">SAFE</div>
+                </div>
+                <div>
+                  <div class="t-stat-num" id="stat-bunk-bank">9</div>
+                  <div class="t-stat-lbl" id="lbl-stat-2">BUNKS</div>
+                </div>
+                <div>
+                  <div class="t-stat-num" id="stat-decisions">0</div>
+                  <div class="t-stat-lbl">LOGGED</div>
+                </div>
+              </div>
+            </div>
+            <div class="pct-badge-box">
+              <div class="pct-badge-num safe" id="pct-badge-num">85.0%</div>
+              <div class="pct-badge-tag" id="pct-badge-tag">GOAL 75%</div>
+            </div>
+          </section>
+
+          <!-- Subject / Term Selector Strip -->
+          <nav class="subject-strip" id="subject-strip" aria-label="Subjects or Terms"></nav>
+
+          <!-- Dark Arcade Swipeable Verdict Card -->
+          <article class="arcade-card" id="verdict-card">
+            <div class="swipe-stamp stamp-attend" id="stamp-attend">ATTEND ✅</div>
+            <div class="swipe-stamp stamp-bunk" id="stamp-bunk">BUNK ❌</div>
+
+            <div class="card-top-row">
+              <div class="card-subject-wrap">
+                <span class="card-subject-title" id="active-subject-name">DATA STRUCTURES</span>
+                <button id="edit-subject-btn" class="edit-sub-btn" type="button" title="Edit name">✏️</button>
+              </div>
+              <span class="status-badge safe" id="status-chip">SAFE ZONE</span>
+            </div>
+
+            <div class="block-meter" id="block-meter" aria-hidden="true"></div>
+
+            <p class="card-verdict-sub" id="verdict-sub">34 of 40 attended. Skipping 5 keeps you at 75.6%.</p>
+            <div class="swipe-cue" id="swipe-cue">← SWIPE LEFT TO BUNK • SWIPE RIGHT TO ATTEND →</div>
+          </article>
+
+          <!-- Chunky Arcade Control Row -->
+          <div class="arcade-controls">
+            <button id="btn-bunk-today" class="arc-btn bunk" type="button">😴 BUNK</button>
+            <button id="btn-prev-sub" class="arc-btn nav" type="button" aria-label="Previous item">◀</button>
+            <button id="btn-next-sub" class="arc-btn nav" type="button" aria-label="Next item">▶</button>
+            <button id="btn-attend-today" class="arc-btn attend" type="button">✅ ATTEND</button>
+          </div>
+        </div>
+
+        <!-- Right Column: What-If, Sliders & Share -->
+        <div class="col-stack">
+          <!-- What-If Mass Bunk Toggle Card -->
+          <section class="neo-card" aria-label="What-If Simulator">
+            <div class="whatif-row">
+              <div>
+                <div class="neo-title" id="whatif-title">🚨 WHAT IF: MASS BUNK</div>
+                <div class="neo-sub" id="whatif-sub">Test group bunk damage instantly</div>
+              </div>
+              <label class="switch" aria-label="Toggle What-If Mode">
+                <input type="checkbox" id="whatif-toggle" />
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+
+            <div class="whatif-drawer" id="whatif-drawer">
+              <div class="preset-grid" id="mass-bunk-presets">
+                <button type="button" class="preset-chip active" data-bunks="1">1 CLASS</button>
+                <button type="button" class="preset-chip" data-bunks="2">2-HR LAB</button>
+                <button type="button" class="preset-chip" data-bunks="4">4 FULL DAY</button>
+                <button type="button" class="preset-chip" data-bunks="6">6 WEEK</button>
+              </div>
+              <div class="impact-banner">
+                <div>
+                  <div class="impact-nums" id="impact-delta">85.0% → 82.9%</div>
+                  <div class="impact-desc" id="impact-note">Still safe! 4 bunks left.</div>
+                </div>
+                <span class="status-badge safe" id="impact-chip">SURVIVES</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sliders Card -->
+          <section class="neo-card slider-group" aria-label="Attendance Sliders">
+            <div>
+              <div class="control-top">
+                <label class="control-label" for="slider-total" id="lbl-slider-total">Total Classes Conducted</label>
+                <div class="stepper-group">
+                  <button type="button" class="step-btn" data-target="total" data-delta="-1">−</button>
+                  <span class="val-tag" id="val-total">40</span>
+                  <button type="button" class="step-btn" data-target="total" data-delta="1">+</button>
+                </div>
+              </div>
+              <input id="slider-total" type="range" min="1" max="260" value="40" />
+            </div>
+
+            <div>
+              <div class="control-top">
+                <label class="control-label" for="slider-attended" id="lbl-slider-attended">Classes Attended</label>
+                <div class="stepper-group">
+                  <button type="button" class="step-btn" data-target="attended" data-delta="-1">−</button>
+                  <span class="val-tag" id="val-attended">34</span>
+                  <button type="button" class="step-btn" data-target="attended" data-delta="1">+</button>
+                </div>
+              </div>
+              <input id="slider-attended" type="range" min="0" max="40" value="34" />
+            </div>
+
+            <div>
+              <div class="control-top">
+                <label class="control-label" for="slider-required">Required Attendance %</label>
+                <div class="stepper-group">
+                  <button type="button" class="step-btn" data-target="required" data-delta="-1">−</button>
+                  <span class="val-tag" id="val-required">75%</span>
+                  <button type="button" class="step-btn" data-target="required" data-delta="1">+</button>
+                </div>
+              </div>
+              <input id="slider-required" type="range" min="50" max="95" value="75" />
+              <div class="req-chips" id="req-chips">
+                <button type="button" class="req-chip" data-req="65">65%</button>
+                <button type="button" class="req-chip active" data-req="75">75%</button>
+                <button type="button" class="req-chip" data-req="80">80%</button>
+                <button type="button" class="req-chip" data-req="85">85%</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Share & Reset Row -->
+          <div class="footer-cta-row">
+            <button id="share-btn" class="purple-pill-cta" type="button">
+              <span>📲</span> COPY VERDICT FOR SQUAD
+            </button>
+            <button id="reset-btn" class="reset-pill-btn" type="button">RESET</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: HOW ATTENDANCE IS CALCULATED & FORMULA SETTINGS PAGE -->
+    <div class="view-section" id="view-formula">
+      <div class="back-bar">
+        <button type="button" class="back-btn" id="back-to-main-btn">← BACK</button>
+        <h2 class="page-title">HOW IT'S CALCULATED</h2>
+      </div>
+
+      <div class="desktop-two-col">
+        <!-- How Attendance Is Calculated Explanation -->
+        <section class="formula-box" aria-label="Attendance Calculation Breakdown">
+          <span class="formula-pill" id="formula-active-tag">UNIVERSITY FORMULA • CLASSES</span>
+
+          <div class="formula-eq" id="formula-main-eq">
+            1. Percentage:<br />
+            <code>Attendance % = (Classes Attended ÷ Total Classes) × 100</code>
+          </div>
+
+          <div class="formula-eq" id="formula-bunk-eq">
+            2. Safe Bunks Left (when above target):<br />
+            <code>Max Bunks = ⌊ (100 × Attended − Target × Total) ÷ Target ⌋</code>
+          </div>
+
+          <div class="formula-eq" id="formula-attend-eq">
+            3. Recovery Streak (when below target):<br />
+            <code>Must Attend = ⌈ (Target × Total − 100 × Attended) ÷ (100 − Target) ⌉</code>
+          </div>
+
+          <div class="formula-live-example" id="formula-live-example">
+            Live check: 34 ÷ 40 × 100 = 85.0% against effective 75.0% target → 5 safe bunks.
+          </div>
+        </section>
+
+        <!-- Customize Formula Options (Right Below on Mobile, Side-by-Side on Desktop) -->
+        <div class="col-stack">
+          <section class="neo-card" aria-label="Change Attendance Formula">
+            <div class="neo-title">⚙️ CHANGE ATTENDANCE FORMULA</div>
+            <div class="neo-sub">Pick how your university or school calculates attendance</div>
+
+            <!-- 2 Options: University vs School -->
+            <div style="margin-top: 12px;">
+              <div class="control-label">1. Counting Unit (University vs School)</div>
+              <div class="option-card-grid">
+                <button type="button" class="opt-tile active" data-formula-mode="university">
+                  <span class="opt-tile-title">🎓 University</span>
+                  <span class="opt-tile-desc">Counted by individual classes / lectures per subject.</span>
+                </button>
+                <button type="button" class="opt-tile" data-formula-mode="school">
+                  <span class="opt-tile-title">🏫 School</span>
+                  <span class="opt-tile-desc">Counted by total school days present out of days open.</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Rounding Rule -->
+            <div style="margin-top: 14px;">
+              <div class="control-label">2. Portal Rounding Rule</div>
+              <div class="option-card-grid">
+                <button type="button" class="opt-tile active" data-rounding="exact">
+                  <span class="opt-tile-title">📏 Strict Exact</span>
+                  <span class="opt-tile-desc">Must reach full 75.0% (74.9% still counts as short).</span>
+                </button>
+                <button type="button" class="opt-tile" data-rounding="round">
+                  <span class="opt-tile-title">🔄 Round Nearest</span>
+                  <span class="opt-tile-desc">74.5%+ rounds up to 75% (common portal rounding).</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Medical / Duty Grace -->
+            <div style="margin-top: 14px;">
+              <div class="control-label">3. Medical / Duty Condonation Grace</div>
+              <div class="grace-row">
+                <button type="button" class="preset-chip active" data-grace="0">0% STRICT</button>
+                <button type="button" class="preset-chip" data-grace="5">+5% MEDICAL</button>
+                <button type="button" class="preset-chip" data-grace="10">+10% DUTY</button>
+              </div>
+              <div class="neo-sub" style="margin-top: 6px;" id="grace-helper-text">
+                No grace buffer applied. Effective target stays 75%.
+              </div>
+            </div>
+          </section>
+
+          <div class="footer-cta-row">
+            <button type="button" class="purple-pill-cta" id="apply-back-btn">✅ APPLY &amp; GO TO CALCULATOR</button>
+            <button type="button" class="reset-pill-btn" id="reset-formula-btn">DEFAULT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Subject or Term Modal -->
+  <div class="modal-backdrop" id="subject-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">Edit Subject</h3>
+      <input type="text" id="subject-name-input" maxlength="30" placeholder="e.g., Operating Systems" />
+      <div class="modal-btns">
+        <button type="button" class="m-btn del" id="modal-delete">Delete</button>
+        <button type="button" class="m-btn cancel" id="modal-cancel">Cancel</button>
+        <button type="button" class="m-btn save" id="modal-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'should_i_bunk_v4';
+
+      const DEFAULT_STATE = {
+        mode: 'university', // 'university' | 'school'
+        view: 'main',       // 'main' | 'formula'
+        theme: 'cyan',
+        soundOn: true,
+        decisions: 0,
+        whatIfOn: false,
+        whatIfBunks: 1,
+        rounding: 'exact',  // 'exact' | 'round'
+        gracePct: 0,        // 0 | 5 | 10
+        activeUniId: 'dsa',
+        activeSchoolId: 'yr',
+        subjects: [
+          { id: 'dsa', name: 'Data Structures', total: 40, attended: 34, required: 75 },
+          { id: 'os', name: 'Operating Systems', total: 35, attended: 24, required: 75 },
+          { id: 'dbms', name: 'DBMS Lab', total: 28, attended: 21, required: 75 },
+          { id: 'cn', name: 'Computer Networks', total: 32, attended: 27, required: 75 }
+        ],
+        schoolTerms: [
+          { id: 'yr', name: 'Academic Year', total: 140, attended: 116, required: 75 },
+          { id: 't1', name: 'Term 1', total: 80, attended: 56, required: 75 },
+          { id: 't2', name: 'Term 2', total: 60, attended: 49, required: 75 }
+        ]
+      };
+
+      let state = loadState();
+      let lastStatus = null;
+      let modalMode = 'edit';
+      let themeDrawerOpen = false;
+
+      // DOM refs
+      const rootEl = document.documentElement;
+      const phoneFrame = document.getElementById('phone-frame');
+      const sirenOverlay = document.getElementById('siren-overlay');
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const ctxConfetti = confettiCanvas.getContext('2d');
+
+      const headerAvatar = document.getElementById('header-avatar');
+      const headerRankLabel = document.getElementById('header-rank-label');
+      const formulaPageBtn = document.getElementById('formula-page-btn');
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeDrawer = document.getElementById('theme-drawer');
+      const themeGrid = document.getElementById('theme-grid');
+      const soundToggle = document.getElementById('sound-toggle');
+      const fxTestBtn = document.getElementById('fx-test-btn');
+
+      const viewMain = document.getElementById('view-main');
+      const viewFormula = document.getElementById('view-formula');
+
+      const giantVerdict = document.getElementById('giant-verdict');
+      const statSafeCount = document.getElementById('stat-safe-count');
+      const statBunkBank = document.getElementById('stat-bunk-bank');
+      const statDecisions = document.getElementById('stat-decisions');
+      const lblStat1 = document.getElementById('lbl-stat-1');
+      const lblStat2 = document.getElementById('lbl-stat-2');
+      const pctBadgeNum = document.getElementById('pct-badge-num');
+      const pctBadgeTag = document.getElementById('pct-badge-tag');
+
+      const subjectStrip = document.getElementById('subject-strip');
+      const verdictCard = document.getElementById('verdict-card');
+      const stampAttend = document.getElementById('stamp-attend');
+      const stampBunk = document.getElementById('stamp-bunk');
+      const activeSubjectName = document.getElementById('active-subject-name');
+      const editSubjectBtn = document.getElementById('edit-subject-btn');
+      const statusChip = document.getElementById('status-chip');
+      const blockMeter = document.getElementById('block-meter');
+      const verdictSub = document.getElementById('verdict-sub');
+      const swipeCue = document.getElementById('swipe-cue');
+
+      const btnBunkToday = document.getElementById('btn-bunk-today');
+      const btnAttendToday = document.getElementById('btn-attend-today');
+      const btnPrevSub = document.getElementById('btn-prev-sub');
+      const btnNextSub = document.getElementById('btn-next-sub');
+
+      const whatIfTitle = document.getElementById('whatif-title');
+      const whatIfSub = document.getElementById('whatif-sub');
+      const whatIfToggle = document.getElementById('whatif-toggle');
+      const whatIfDrawer = document.getElementById('whatif-drawer');
+      const massBunkPresets = document.getElementById('mass-bunk-presets');
+      const impactDelta = document.getElementById('impact-delta');
+      const impactNote = document.getElementById('impact-note');
+      const impactChip = document.getElementById('impact-chip');
+
+      const lblSliderTotal = document.getElementById('lbl-slider-total');
+      const lblSliderAttended = document.getElementById('lbl-slider-attended');
+      const sliderTotal = document.getElementById('slider-total');
+      const sliderAttended = document.getElementById('slider-attended');
+      const sliderRequired = document.getElementById('slider-required');
+      const valTotal = document.getElementById('val-total');
+      const valAttended = document.getElementById('val-attended');
+      const valRequired = document.getElementById('val-required');
+      const reqChips = document.getElementById('req-chips');
+
+      const shareBtn = document.getElementById('share-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      // Formula Page refs
+      const backToMainBtn = document.getElementById('back-to-main-btn');
+      const applyBackBtn = document.getElementById('apply-back-btn');
+      const resetFormulaBtn = document.getElementById('reset-formula-btn');
+      const formulaActiveTag = document.getElementById('formula-active-tag');
+      const formulaMainEq = document.getElementById('formula-main-eq');
+      const formulaBunkEq = document.getElementById('formula-bunk-eq');
+      const formulaAttendEq = document.getElementById('formula-attend-eq');
+      const formulaLiveExample = document.getElementById('formula-live-example');
+      const graceHelperText = document.getElementById('grace-helper-text');
+
+      const modalBackdrop = document.getElementById('subject-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const subjectNameInput = document.getElementById('subject-name-input');
+      const modalDelete = document.getElementById('modal-delete');
+      const modalCancel = document.getElementById('modal-cancel');
+      const modalSave = document.getElementById('modal-save');
+      const toastEl = document.getElementById('toast');
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          return {
+            ...structuredClone(DEFAULT_STATE),
+            ...parsed,
+            subjects: Array.isArray(parsed.subjects) && parsed.subjects.length ? parsed.subjects : structuredClone(DEFAULT_STATE.subjects),
+            schoolTerms: Array.isArray(parsed.schoolTerms) && parsed.schoolTerms.length ? parsed.schoolTerms : structuredClone(DEFAULT_STATE.schoolTerms)
+          };
+        } catch {
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {}
+      }
+
+      function isSchool() {
+        return state.mode === 'school';
+      }
+
+      function getActiveList() {
+        return isSchool() ? state.schoolTerms : state.subjects;
+      }
+
+      function getActiveItem() {
+        const list = getActiveList();
+        const key = isSchool() ? 'activeSchoolId' : 'activeUniId';
+        let item = list.find(x => x.id === state[key]);
+        if (!item) {
+          item = list[0];
+          state[key] = item.id;
+        }
+        return item;
+      }
+
+      function computeMetrics(attended, total, requiredPct) {
+        const safeTotal = Math.max(1, total);
+        const safeAttended = Math.min(Math.max(0, attended), safeTotal);
+        const rawPct = (safeAttended / safeTotal) * 100;
+
+        // Apply medical/duty condonation grace to effective threshold
+        const effReq = Math.max(40, requiredPct - (state.gracePct || 0));
+
+        // Exact integer math for both Strict Exact and Half-Up Round rules
+        let lhs, rhs, denom;
+        if (state.rounding === 'round') {
+          // Math.round(100 * A / T) >= effReq  <=>  200 * A >= (2 * effReq - 1) * T
+          const scaledThreshold = 2 * effReq - 1;
+          lhs = 200 * safeAttended;
+          rhs = scaledThreshold * safeTotal;
+          denom = scaledThreshold;
+          if (lhs >= rhs) {
+            const canBunk = Math.floor((lhs - rhs) / denom);
+            return {
+              pct: rawPct,
+              displayPct: Math.round(rawPct),
+              effReq,
+              status: canBunk === 0 ? 'warn' : 'safe',
+              canBunk,
+              mustAttend: 0,
+              nextPctIfBunk: (safeAttended / (safeTotal + 1)) * 100
+            };
+          }
+          const mustAttend = Math.ceil((rhs - lhs) / (200 - denom));
+          return {
+            pct: rawPct,
+            displayPct: Math.round(rawPct),
+            effReq,
+            status: 'danger',
+            canBunk: 0,
+            mustAttend,
+            nextPctIfBunk: (safeAttended / (safeTotal + 1)) * 100
+          };
+        } else {
+          // Strict Exact: 100 * A >= effReq * T
+          lhs = 100 * safeAttended;
+          rhs = effReq * safeTotal;
+          if (lhs >= rhs) {
+            const canBunk = Math.floor((lhs - rhs) / effReq);
+            return {
+              pct: rawPct,
+              displayPct: rawPct,
+              effReq,
+              status: canBunk === 0 ? 'warn' : 'safe',
+              canBunk,
+              mustAttend: 0,
+              nextPctIfBunk: (safeAttended / (safeTotal + 1)) * 100
+            };
+          }
+          const mustAttend = Math.ceil((rhs - lhs) / (100 - effReq));
+          return {
+            pct: rawPct,
+            displayPct: rawPct,
+            effReq,
+            status: 'danger',
+            canBunk: 0,
+            mustAttend,
+            nextPctIfBunk: (safeAttended / (safeTotal + 1)) * 100
+          };
+        }
+      }
+
+      // --- Web Audio API ---
+      let audioCtx = null;
+
+      function ensureAudioCtx() {
+        if (!state.soundOn) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playSafeSound() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.06 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + 0.3);
+        });
+      }
+
+      function playSirenSound() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.linearRampToValueAtTime(920, now + 0.18);
+        osc.frequency.linearRampToValueAtTime(560, now + 0.36);
+        osc.frequency.linearRampToValueAtTime(920, now + 0.54);
+        osc.frequency.linearRampToValueAtTime(520, now + 0.74);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.13, now + 0.04);
+        gain.gain.setValueAtTime(0.13, now + 0.65);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.78);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.8);
+      }
+
+      function playTickSound() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(480, now);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      }
+
+      // --- Confetti ---
+      let confettiPieces = [];
+      let confettiAnimId = null;
+
+      function resizeCanvas() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function launchConfetti() {
+        const colors = ['#00f562', '#5ce1ff', '#ffb800', '#a77bff', '#ff541f', '#ffffff'];
+        for (let i = 0; i < 65; i++) {
+          confettiPieces.push({
+            x: window.innerWidth * (0.25 + Math.random() * 0.5),
+            y: window.innerHeight * 0.38,
+            vx: (Math.random() - 0.5) * 13,
+            vy: -Math.random() * 11 - 4,
+            size: Math.random() * 8 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 14,
+            life: 1
+          });
+        }
+        if (!confettiAnimId) animateConfetti();
+      }
+
+      function animateConfetti() {
+        ctxConfetti.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces = confettiPieces.filter(p => p.life > 0.02 && p.y < confettiCanvas.height + 20);
+        for (const p of confettiPieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.36;
+          p.vx *= 0.99;
+          p.rot += p.vRot;
+          p.life -= 0.013;
+
+          ctxConfetti.save();
+          ctxConfetti.globalAlpha = Math.max(0, p.life);
+          ctxConfetti.translate(p.x, p.y);
+          ctxConfetti.rotate((p.rot * Math.PI) / 180);
+          ctxConfetti.fillStyle = p.color;
+          ctxConfetti.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctxConfetti.restore();
+        }
+        if (confettiPieces.length > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiAnimId = null;
+        }
+      }
+
+      function triggerSirenVibe() {
+        sirenOverlay.classList.remove('active');
+        void sirenOverlay.offsetWidth;
+        sirenOverlay.classList.add('active');
+
+        phoneFrame.classList.remove('shake');
+        void phoneFrame.offsetWidth;
+        phoneFrame.classList.add('shake');
+
+        if (navigator.vibrate) navigator.vibrate([90, 50, 120]);
+        playSirenSound();
+      }
+
+      function triggerSafeVibe() {
+        launchConfetti();
+        if (navigator.vibrate) navigator.vibrate(35);
+        playSafeSound();
+      }
+
+      // --- Render ---
+      function render(triggerTransitionFx = false) {
+        const schoolMode = isSchool();
+        const unitSingular = schoolMode ? 'day' : 'class';
+        const unitPlural = schoolMode ? 'days' : 'classes';
+        const unitSingularUpper = schoolMode ? 'DAY' : 'CLASS';
+        const unitPluralUpper = schoolMode ? 'DAYS' : 'CLASSES';
+
+        const list = getActiveList();
+        const item = getActiveItem();
+        const baseMetrics = computeMetrics(item.attended, item.total, item.required);
+        const simActive = state.whatIfOn;
+        const simTotal = simActive ? item.total + state.whatIfBunks : item.total;
+        const displayMetrics = computeMetrics(item.attended, simTotal, item.required);
+
+        // Theme & Views
+        rootEl.dataset.theme = state.theme || 'cyan';
+        themeDrawer.classList.toggle('open', themeDrawerOpen);
+        themeGrid.querySelectorAll('.theme-chip').forEach(chip => {
+          chip.classList.toggle('active', chip.dataset.theme === state.theme);
+        });
+
+        viewMain.classList.toggle('active', state.view === 'main');
+        viewFormula.classList.toggle('active', state.view === 'formula');
+        formulaPageBtn.classList.toggle('active-btn', state.view === 'formula');
+
+        document.querySelectorAll('.mode-pill-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mode === state.mode);
+        });
+
+        // Transition FX
+        if (triggerTransitionFx && lastStatus !== null && lastStatus !== displayMetrics.status) {
+          if (displayMetrics.status === 'danger') {
+            triggerSirenVibe();
+          } else if (displayMetrics.status === 'safe' && lastStatus !== 'safe') {
+            triggerSafeVibe();
+          }
+        }
+        lastStatus = displayMetrics.status;
+
+        // Top Header
+        soundToggle.textContent = state.soundOn ? '🔊' : '🔇';
+        soundToggle.classList.toggle('muted', !state.soundOn);
+        headerAvatar.textContent =
+          displayMetrics.status === 'safe' ? (schoolMode ? '🏫' : '😎') : displayMetrics.status === 'warn' ? '😬' : '🚨';
+        headerRankLabel.textContent = displayMetrics.status === 'safe'
+          ? 'SAFE ZONE'
+          : displayMetrics.status === 'warn'
+            ? 'ON EDGE'
+            : 'DANGER';
+
+        // Stats across items
+        let safeCount = 0;
+        let totalBuffer = 0;
+        for (const entry of list) {
+          const m = computeMetrics(entry.attended, entry.total, entry.required);
+          if (m.status !== 'danger') safeCount++;
+          totalBuffer += m.canBunk;
+        }
+        statSafeCount.textContent = `${safeCount}/${list.length}`;
+        statBunkBank.textContent = totalBuffer;
+        statDecisions.textContent = state.decisions;
+        lblStat1.textContent = schoolMode ? 'TERMS OK' : 'SAFE';
+        lblStat2.textContent = schoolMode ? 'DAYS OFF' : 'BUNKS';
+
+        // Giant Verdict Headline
+        if (displayMetrics.status === 'safe') {
+          const u = displayMetrics.canBunk === 1 ? unitSingularUpper : unitPluralUpper;
+          giantVerdict.textContent = schoolMode
+            ? `SAFE: YOU CAN SKIP ${displayMetrics.canBunk} ${u}`
+            : `SAFE: YOU CAN BUNK ${displayMetrics.canBunk} ${u}`;
+        } else if (displayMetrics.status === 'warn') {
+          giantVerdict.textContent = schoolMode ? 'ON EDGE: 0 DAYS OFF LEFT!' : 'ON EDGE: 0 BUNKS LEFT!';
+        } else {
+          giantVerdict.textContent = schoolMode
+            ? `DANGER: ATTEND NEXT ${displayMetrics.mustAttend} ${displayMetrics.mustAttend === 1 ? 'DAY' : 'DAYS'} IN A ROW`
+            : `DANGER: ATTEND NEXT ${displayMetrics.mustAttend} IN A ROW`;
+        }
+
+        pctBadgeNum.className = `pct-badge-num ${displayMetrics.status}`;
+        pctBadgeNum.textContent = `${displayMetrics.pct.toFixed(1)}%`;
+        pctBadgeTag.textContent = state.gracePct > 0
+          ? `EFF ${displayMetrics.effReq}%`
+          : `GOAL ${item.required}%`;
+
+        // Subject / Term Pills
+        subjectStrip.innerHTML = '';
+        list.forEach(entry => {
+          const m = computeMetrics(entry.attended, entry.total, entry.required);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `subject-pill${entry.id === item.id ? ' active' : ''}`;
+          btn.innerHTML = `<span class="dot ${m.status}"></span>${escapeHtml(entry.name)}`;
+          btn.addEventListener('click', () => {
+            if (schoolMode) state.activeSchoolId = entry.id;
+            else state.activeUniId = entry.id;
+            lastStatus = null;
+            playTickSound();
+            saveState();
+            render(false);
+          });
+          subjectStrip.appendChild(btn);
+        });
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'add-pill-btn';
+        addBtn.textContent = schoolMode ? '+ TERM' : '+ SUBJECT';
+        addBtn.addEventListener('click', () => openModal('add'));
+        subjectStrip.appendChild(addBtn);
+
+        // Dark Arcade Card
+        activeSubjectName.textContent = item.name.toUpperCase();
+        statusChip.className = `status-badge ${displayMetrics.status}`;
+        statusChip.textContent = simActive
+          ? displayMetrics.status === 'danger' ? 'WHAT-IF DANGER' : 'WHAT-IF SAFE'
+          : displayMetrics.status === 'safe'
+            ? 'SAFE ZONE'
+            : displayMetrics.status === 'warn'
+              ? 'BORDERLINE'
+              : 'DANGER ZONE';
+
+        const litCount = Math.round(Math.min(100, Math.max(0, displayMetrics.pct)) / 10);
+        const targetBlockIdx = Math.max(0, Math.min(9, Math.round(displayMetrics.effReq / 10) - 1));
+        blockMeter.innerHTML = '';
+        for (let i = 0; i < 10; i++) {
+          const div = document.createElement('div');
+          const classes = ['meter-block'];
+          if (i < litCount) classes.push(`lit-${displayMetrics.status}`);
+          if (i === targetBlockIdx) classes.push('target-mark');
+          div.className = classes.join(' ');
+          blockMeter.appendChild(div);
+        }
+
+        if (displayMetrics.status === 'safe') {
+          const afterPct = (item.attended / (simTotal + displayMetrics.canBunk)) * 100;
+          verdictSub.textContent = simActive
+            ? `After skipping ${state.whatIfBunks} ${state.whatIfBunks === 1 ? unitSingular : unitPlural}: ${displayMetrics.pct.toFixed(1)}% (${displayMetrics.canBunk} left).`
+            : `${item.attended} of ${item.total} ${unitPlural} attended. Skipping ${displayMetrics.canBunk} leaves ${afterPct.toFixed(1)}%.`;
+        } else if (displayMetrics.status === 'warn') {
+          verdictSub.textContent = simActive
+            ? `Skipping ${state.whatIfBunks} puts you right at ${displayMetrics.pct.toFixed(1)}%. Zero buffer left!`
+            : `${item.attended} of ${item.total} ${unitPlural} attended (${displayMetrics.pct.toFixed(1)}%). Skipping 1 drops to ${displayMetrics.nextPctIfBunk.toFixed(1)}%.`;
+        } else {
+          verdictSub.textContent = simActive
+            ? `Skipping ${state.whatIfBunks} drops you to ${displayMetrics.pct.toFixed(1)}%. Attend ${displayMetrics.mustAttend} straight!`
+            : `${item.attended} of ${item.total} ${unitPlural} attended (${displayMetrics.pct.toFixed(1)}%). Do not miss — reach ${displayMetrics.effReq}%!`;
+        }
+
+        // Swipe cues & Action buttons
+        swipeCue.textContent = schoolMode
+          ? '← SWIPE LEFT TO SKIP DAY • SWIPE RIGHT PRESENT →'
+          : '← SWIPE LEFT TO BUNK • SWIPE RIGHT TO ATTEND →';
+        stampBunk.textContent = schoolMode ? 'SKIP DAY ❌' : 'BUNK ❌';
+        stampAttend.textContent = schoolMode ? 'PRESENT ✅' : 'ATTEND ✅';
+        btnBunkToday.textContent = schoolMode ? '😴 SKIP DAY' : '😴 BUNK';
+        btnAttendToday.textContent = schoolMode ? '✅ PRESENT' : '✅ ATTEND';
+
+        // What-If Drawer
+        whatIfTitle.textContent = schoolMode ? '🚨 WHAT IF: ABSENT DAYS' : '🚨 WHAT IF: MASS BUNK';
+        whatIfSub.textContent = schoolMode
+          ? 'Test sick leave or vacation days before skipping'
+          : 'Test group bunk damage instantly';
+        whatIfToggle.checked = state.whatIfOn;
+        whatIfDrawer.classList.toggle('open', state.whatIfOn);
+
+        const presetLabels = schoolMode
+          ? { 1: '1 DAY', 2: '2 DAYS', 4: '4 DAYS', 6: '5+ WEEK' }
+          : { 1: '1 CLASS', 2: '2-HR LAB', 4: '4 FULL DAY', 6: '6 WEEK' };
+        massBunkPresets.querySelectorAll('.preset-chip').forEach(chip => {
+          const b = Number(chip.dataset.bunks);
+          chip.textContent = presetLabels[b];
+          chip.classList.toggle('active', b === state.whatIfBunks);
+        });
+
+        const projected = computeMetrics(item.attended, item.total + state.whatIfBunks, item.required);
+        impactDelta.textContent = `${baseMetrics.pct.toFixed(1)}% → ${projected.pct.toFixed(1)}%`;
+        impactChip.className = `status-badge ${projected.status}`;
+        if (projected.status === 'safe') {
+          impactChip.textContent = 'SURVIVES';
+          impactNote.textContent = `Safe! ${projected.canBunk} ${projected.canBunk === 1 ? unitSingular : unitPlural} left after.`;
+        } else if (projected.status === 'warn') {
+          impactChip.textContent = 'RAZOR THIN';
+          impactNote.textContent = `Hits ${projected.pct.toFixed(1)}% with 0 buffer left.`;
+        } else {
+          impactChip.textContent = 'BROKEN';
+          impactNote.textContent = `Drops below ${displayMetrics.effReq}%! Need ${projected.mustAttend} in a row.`;
+        }
+
+        // Sliders
+        lblSliderTotal.textContent = schoolMode ? 'Total School Days' : 'Total Classes Conducted';
+        lblSliderAttended.textContent = schoolMode ? 'Days Attended' : 'Classes Attended';
+
+        sliderTotal.max = Math.max(schoolMode ? 260 : 150, item.total + 20);
+        sliderTotal.value = item.total;
+        valTotal.textContent = item.total;
+
+        sliderAttended.max = item.total;
+        sliderAttended.value = item.attended;
+        valAttended.textContent = item.attended;
+
+        sliderRequired.value = item.required;
+        valRequired.textContent = `${item.required}%`;
+
+        reqChips.querySelectorAll('.req-chip').forEach(chip => {
+          chip.classList.toggle('active', Number(chip.dataset.req) === item.required);
+        });
+
+        // FORMULA PAGE RENDER
+        const effTarget = baseMetrics.effReq;
+        const unitLabelCap = schoolMode ? 'Days' : 'Classes';
+        const attLabelCap = schoolMode ? 'Days Present' : 'Classes Attended';
+        const totLabelCap = schoolMode ? 'Total School Days' : 'Total Classes';
+
+        formulaActiveTag.textContent = `${schoolMode ? 'SCHOOL (BY DAYS)' : 'UNIVERSITY (BY CLASSES)'} • ${state.rounding === 'round' ? 'ROUNDED' : 'STRICT EXACT'}${state.gracePct > 0 ? ` • +${state.gracePct}% GRACE` : ''}`;
+
+        formulaMainEq.innerHTML = state.rounding === 'round'
+          ? `1. Percentage (Rounded to nearest %):<br /><code>Attendance % = round((${attLabelCap} ÷ ${totLabelCap}) × 100)</code>`
+          : `1. Percentage (Strict Exact):<br /><code>Attendance % = (${attLabelCap} ÷ ${totLabelCap}) × 100</code>`;
+
+        const eqTarget = state.rounding === 'round' ? `${effTarget - 0.5}` : `${effTarget}`;
+        formulaBunkEq.innerHTML = `2. Safe ${unitLabelCap} Off (when ≥ ${eqTarget}%):<br /><code>Max Skip = ⌊ (100 × Attended − ${eqTarget} × Total) ÷ ${eqTarget} ⌋</code>`;
+
+        formulaAttendEq.innerHTML = `3. Recovery Streak (when &lt; ${eqTarget}%):<br /><code>Must Attend = ⌈ (${eqTarget} × Total − 100 × Attended) ÷ (100 − ${eqTarget}) ⌉</code>`;
+
+        const liveVerb = baseMetrics.status === 'danger'
+          ? `need ${baseMetrics.mustAttend} straight ${baseMetrics.mustAttend === 1 ? unitSingular : unitPlural}`
+          : `${baseMetrics.canBunk} safe ${baseMetrics.canBunk === 1 ? unitSingular : unitPlural} to skip`;
+        formulaLiveExample.textContent = `Live check (${item.name}): ${item.attended} ÷ ${item.total} × 100 = ${baseMetrics.pct.toFixed(1)}%${state.rounding === 'round' ? ` (rounds to ${baseMetrics.displayPct}%)` : ''} vs ${effTarget}% effective target → ${liveVerb}.`;
+
+        document.querySelectorAll('[data-formula-mode]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.formulaMode === state.mode);
+        });
+        document.querySelectorAll('[data-rounding]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.rounding === state.rounding);
+        });
+        document.querySelectorAll('[data-grace]').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.grace) === state.gracePct);
+        });
+
+        graceHelperText.textContent = state.gracePct > 0
+          ? `+${state.gracePct}% condonation applied: ${item.required}% goal becomes ${effTarget}% effective requirement.`
+          : `No grace buffer applied. Effective target stays ${item.required}%.`;
+      }
+
+      // --- Mutators ---
+      function updateActiveItem(patch, triggerFx = true) {
+        const item = getActiveItem();
+        if (typeof patch.total === 'number') item.total = Math.max(1, Math.min(365, patch.total));
+        if (typeof patch.attended === 'number') item.attended = Math.max(0, Math.min(item.total, patch.attended));
+        if (item.attended > item.total) item.attended = item.total;
+        if (typeof patch.required === 'number') item.required = Math.max(50, Math.min(95, patch.required));
+        saveState();
+        render(triggerFx);
+      }
+
+      function cycleItem(dir) {
+        const list = getActiveList();
+        const key = isSchool() ? 'activeSchoolId' : 'activeUniId';
+        const idx = list.findIndex(x => x.id === state[key]);
+        const nextIdx = (idx + dir + list.length) % list.length;
+        state[key] = list[nextIdx].id;
+        lastStatus = null;
+        playTickSound();
+        saveState();
+        render(false);
+      }
+
+      function recordDecision(type) {
+        const item = getActiveItem();
+        const unit = isSchool() ? 'day' : 'class';
+        const unitP = isSchool() ? 'days' : 'classes';
+        state.decisions += 1;
+        if (type === 'bunk') {
+          item.total += 1;
+        } else {
+          item.total += 1;
+          item.attended += 1;
+        }
+        const m = computeMetrics(item.attended, item.total, item.required);
+        saveState();
+        render(false);
+        lastStatus = m.status;
+
+        if (type === 'bunk') {
+          if (m.status === 'danger') {
+            triggerSirenVibe();
+            showToast(`🚨 Below ${m.effReq}%! Attend ${m.mustAttend} ${m.mustAttend === 1 ? unit : unitP} in a row`);
+          } else {
+            playTickSound();
+            showToast(`😎 Skipped! ${m.canBunk} safe ${m.canBunk === 1 ? unit : unitP} left`);
+          }
+        } else {
+          if (m.status !== 'danger') {
+            triggerSafeVibe();
+            showToast(`✅ Marked present! Now ${m.pct.toFixed(1)}%`);
+          } else {
+            playTickSound();
+            showToast(`📈 Good move! ${m.mustAttend} more to reach ${m.effReq}%`);
+          }
+        }
+      }
+
+      function switchMode(newMode) {
+        if (state.mode === newMode) return;
+        state.mode = newMode;
+        lastStatus = null;
+        playTickSound();
+        saveState();
+        render(false);
+        showToast(newMode === 'school' ? '🏫 Switched to School (Days)' : '🎓 Switched to University (Classes)');
+      }
+
+      // --- Listeners ---
+      document.querySelectorAll('.mode-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+      });
+
+      document.querySelectorAll('[data-formula-mode]').forEach(btn => {
+        btn.addEventListener('click', () => switchMode(btn.dataset.formulaMode));
+      });
+
+      document.querySelectorAll('[data-rounding]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.rounding = btn.dataset.rounding;
+          playTickSound();
+          saveState();
+          render(false);
+          showToast(state.rounding === 'round' ? '🔄 Rounding: Nearest %' : '📏 Rounding: Strict Exact');
+        });
+      });
+
+      document.querySelectorAll('[data-grace]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.gracePct = Number(btn.dataset.grace);
+          playTickSound();
+          saveState();
+          render(false);
+          showToast(state.gracePct > 0 ? `🩺 +${state.gracePct}% grace applied` : '📏 Strict 0% grace');
+        });
+      });
+
+      formulaPageBtn.addEventListener('click', () => {
+        state.view = state.view === 'formula' ? 'main' : 'formula';
+        themeDrawerOpen = false;
+        playTickSound();
+        saveState();
+        render(false);
+      });
+
+      backToMainBtn.addEventListener('click', () => {
+        state.view = 'main';
+        playTickSound();
+        saveState();
+        render(false);
+      });
+
+      applyBackBtn.addEventListener('click', () => {
+        state.view = 'main';
+        playTickSound();
+        saveState();
+        render(false);
+        showToast('✅ Formula updated!');
+      });
+
+      resetFormulaBtn.addEventListener('click', () => {
+        state.mode = 'university';
+        state.rounding = 'exact';
+        state.gracePct = 0;
+        lastStatus = null;
+        playTickSound();
+        saveState();
+        render(false);
+        showToast('↺ Formula reset to University defaults');
+      });
+
+      themeToggleBtn.addEventListener('click', () => {
+        themeDrawerOpen = !themeDrawerOpen;
+        playTickSound();
+        render(false);
+      });
+
+      themeGrid.querySelectorAll('.theme-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.theme = chip.dataset.theme;
+          playTickSound();
+          saveState();
+          render(false);
+          showToast(`🎨 Theme: ${chip.textContent.trim()}`);
+        });
+      });
+
+      soundToggle.addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        saveState();
+        render(false);
+        if (state.soundOn) playTickSound();
+      });
+
+      fxTestBtn.addEventListener('click', () => {
+        const item = getActiveItem();
+        const m = computeMetrics(item.attended, item.total, item.required);
+        if (m.status === 'danger') {
+          triggerSirenVibe();
+          showToast('🚨 Danger Siren FX!');
+        } else {
+          triggerSafeVibe();
+          showToast('🎉 Safe Confetti FX!');
+        }
+      });
+
+      btnPrevSub.addEventListener('click', () => cycleItem(-1));
+      btnNextSub.addEventListener('click', () => cycleItem(1));
+      btnBunkToday.addEventListener('click', () => recordDecision('bunk'));
+      btnAttendToday.addEventListener('click', () => recordDecision('attend'));
+
+      sliderTotal.addEventListener('input', e => updateActiveItem({ total: Number(e.target.value) }, true));
+      sliderAttended.addEventListener('input', e => updateActiveItem({ attended: Number(e.target.value) }, true));
+      sliderRequired.addEventListener('input', e => updateActiveItem({ required: Number(e.target.value) }, true));
+
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = getActiveItem();
+          const target = btn.dataset.target;
+          const delta = Number(btn.dataset.delta);
+          playTickSound();
+          if (target === 'total') updateActiveItem({ total: item.total + delta }, true);
+          if (target === 'attended') updateActiveItem({ attended: item.attended + delta }, true);
+          if (target === 'required') updateActiveItem({ required: item.required + delta }, true);
+        });
+      });
+
+      reqChips.querySelectorAll('.req-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          playTickSound();
+          updateActiveItem({ required: Number(chip.dataset.req) }, true);
+        });
+      });
+
+      whatIfToggle.addEventListener('change', () => {
+        state.whatIfOn = whatIfToggle.checked;
+        const item = getActiveItem();
+        const projected = computeMetrics(item.attended, item.total + state.whatIfBunks, item.required);
+        saveState();
+        render(false);
+        if (state.whatIfOn) {
+          projected.status === 'danger' ? triggerSirenVibe() : triggerSafeVibe();
+        }
+      });
+
+      massBunkPresets.querySelectorAll('.preset-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.whatIfBunks = Number(chip.dataset.bunks);
+          const item = getActiveItem();
+          const projected = computeMetrics(item.attended, item.total + state.whatIfBunks, item.required);
+          saveState();
+          render(false);
+          projected.status === 'danger' ? triggerSirenVibe() : playTickSound();
+        });
+      });
+
+      // Swipe Physics on Dark Arcade Card
+      let dragStartX = 0;
+      let dragCurrentX = 0;
+      let isDragging = false;
+
+      verdictCard.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragCurrentX = 0;
+        verdictCard.classList.add('dragging');
+        verdictCard.setPointerCapture(e.pointerId);
+      });
+
+      verdictCard.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        dragCurrentX = e.clientX - dragStartX;
+        const clampedX = Math.max(-130, Math.min(130, dragCurrentX));
+        verdictCard.style.transform = `translateX(${clampedX}px) rotate(${clampedX * 0.05}deg)`;
+        const p = Math.min(1, Math.abs(clampedX) / 80);
+        if (clampedX > 15) {
+          stampAttend.style.opacity = p;
+          stampBunk.style.opacity = 0;
+        } else if (clampedX < -15) {
+          stampBunk.style.opacity = p;
+          stampAttend.style.opacity = 0;
+        } else {
+          stampAttend.style.opacity = 0;
+          stampBunk.style.opacity = 0;
+        }
+      });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        verdictCard.classList.remove('dragging');
+        verdictCard.style.transform = '';
+        stampAttend.style.opacity = 0;
+        stampBunk.style.opacity = 0;
+        if (dragCurrentX > 80) recordDecision('attend');
+        else if (dragCurrentX < -80) recordDecision('bunk');
+        dragCurrentX = 0;
+      }
+
+      verdictCard.addEventListener('pointerup', endDrag);
+      verdictCard.addEventListener('pointercancel', endDrag);
+
+      // Modal
+      editSubjectBtn.addEventListener('click', () => openModal('edit'));
+
+      function openModal(mode) {
+        modalMode = mode;
+        const item = getActiveItem();
+        const list = getActiveList();
+        const label = isSchool() ? 'Term' : 'Subject';
+        if (mode === 'add') {
+          modalTitle.textContent = `Add ${label}`;
+          subjectNameInput.placeholder = isSchool() ? 'e.g., Term 3' : 'e.g., Operating Systems';
+          subjectNameInput.value = '';
+          modalDelete.style.display = 'none';
+        } else {
+          modalTitle.textContent = `Edit ${label}`;
+          subjectNameInput.value = item.name;
+          modalDelete.style.display = list.length > 1 ? 'inline-block' : 'none';
+        }
+        modalBackdrop.classList.add('open');
+        setTimeout(() => subjectNameInput.focus(), 50);
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+      }
+
+      modalCancel.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', e => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      modalSave.addEventListener('click', () => {
+        const name = subjectNameInput.value.trim();
+        if (!name) return showToast('Enter a name');
+        const list = getActiveList();
+        const key = isSchool() ? 'activeSchoolId' : 'activeUniId';
+        if (modalMode === 'add') {
+          const newItem = isSchool()
+            ? { id: `term_${Date.now()}`, name, total: 60, attended: 50, required: 75 }
+            : { id: `sub_${Date.now()}`, name, total: 20, attended: 16, required: 75 };
+          list.push(newItem);
+          state[key] = newItem.id;
+          lastStatus = null;
+        } else {
+          getActiveItem().name = name;
+        }
+        saveState();
+        closeModal();
+        render(false);
+      });
+
+      modalDelete.addEventListener('click', () => {
+        const list = getActiveList();
+        if (list.length <= 1) return;
+        const key = isSchool() ? 'activeSchoolId' : 'activeUniId';
+        const filtered = list.filter(x => x.id !== state[key]);
+        if (isSchool()) state.schoolTerms = filtered;
+        else state.subjects = filtered;
+        state[key] = filtered[0].id;
+        lastStatus = null;
+        saveState();
+        closeModal();
+        render(false);
+        showToast('Removed');
+      });
+
+      subjectNameInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') modalSave.click();
+      });
+
+      // Share & Reset
+      shareBtn.addEventListener('click', async () => {
+        const item = getActiveItem();
+        const unit = isSchool() ? 'day' : 'class';
+        const unitP = isSchool() ? 'days' : 'classes';
+        const m = computeMetrics(item.attended, item.total, item.required);
+        const verdict = m.status === 'danger'
+          ? `DANGER (${m.pct.toFixed(1)}%): Attend next ${m.mustAttend} ${m.mustAttend === 1 ? unit : unitP} in a row!`
+          : m.status === 'warn'
+            ? `ON EDGE (${m.pct.toFixed(1)}%): 0 ${unitP} left to skip!`
+            : `SAFE (${m.pct.toFixed(1)}%): Can skip ${m.canBunk} ${m.canBunk === 1 ? unit : unitP}!`;
+        const text = `🎓 ${item.name} — ${verdict}\nChecked on Should I Bunk? (${item.attended}/${item.total} ${unitP}, target ${m.effReq}%)`;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'Should I Bunk?', text });
+            return;
+          } catch {}
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('📋 Verdict copied to clipboard!');
+        } catch {
+          showToast('Ready to screenshot & share!');
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        state = structuredClone(DEFAULT_STATE);
+        lastStatus = null;
+        saveState();
+        render(false);
+        showToast('↺ Reset to starter defaults');
+      });
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, ch => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[ch]));
+      }
+
+      render(false);
+    })();
+  </script>
+</body>
+</html>
