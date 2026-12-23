@@ -1047,28 +1047,79 @@
 
     .purple-pill-cta:active,
     .reset-pill-btn:active,
-    .apk-cta-btn:active {
+    .apk-cta-btn:active,
+    .apk-gh-btn:active,
+    .apk-quick-pill:active {
       transform: translateY(2px);
       box-shadow: 0 1px 0 var(--ink);
     }
 
-    .apk-cta-btn {
+    .apk-quick-pill {
       width: 100%;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      color: #0b0b0e;
+      border-radius: 12px;
+      box-shadow: 0 2px 0 var(--ink);
+      padding: 7px 10px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .apk-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .apk-btn-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+    }
+
+    .apk-cta-btn {
       border: var(--border);
       background: #00f562;
       color: #0b0b0e;
       border-radius: 999px;
-      box-shadow: var(--shadow-md);
-      padding: 11px 14px;
+      box-shadow: var(--shadow-sm);
+      padding: 10px 12px;
       font-family: var(--font-display);
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
+    }
+
+    .apk-gh-btn {
+      border: var(--border);
+      background: #f1f5f9;
+      color: #0b0b0e;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      padding: 10px 10px;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
     /* FORMULA & HOW IT'S CALCULATED PAGE */
@@ -1392,6 +1443,12 @@
             <button id="btn-next-sub" class="arc-btn nav" type="button" aria-label="Next item">▶</button>
             <button id="btn-attend-today" class="arc-btn attend" type="button">✅ ATTEND</button>
           </div>
+
+          <!-- Quick Above-the-Fold Mobile APK Download Bar -->
+          <a id="apk-quick-pill" class="apk-quick-pill" href="https://github.com/Shrik1/should-i-bunk/releases/download/v1.0/Should-I-Bunk-v1.0.apk" download="Should-I-Bunk-v1.0.apk">
+            <span>🤖 Android App (APK • 11.4 MB)</span>
+            <span>⬇️ Download</span>
+          </a>
         </div>
 
         <!-- Right Column: What-If, Sliders & Share -->
@@ -1479,10 +1536,24 @@
             <button id="reset-btn" class="reset-pill-btn" type="button">RESET</button>
           </div>
 
-          <!-- Download Android APK (opens GitHub Releases page) -->
-          <a id="apk-download-btn" class="apk-cta-btn" href="https://github.com/Shrik1/should-i-bunk/releases/latest" target="_blank" rel="noopener noreferrer">
-            <span>🤖</span> DOWNLOAD FOR ANDROID (APK) ↗
-          </a>
+          <!-- Download Android APK Card (Direct APK + GitHub Release Page) -->
+          <section class="neo-card" id="apk-download-card" aria-label="Android App Download">
+            <div class="apk-card-top">
+              <div>
+                <div class="neo-title">🤖 ANDROID APP (APK)</div>
+                <div class="neo-sub">Offline mobile app • Android 7.0+ (11.4 MB)</div>
+              </div>
+              <span class="status-badge safe">v1.0</span>
+            </div>
+            <div class="apk-btn-row">
+              <a id="apk-direct-btn" class="apk-cta-btn" href="https://github.com/Shrik1/should-i-bunk/releases/download/v1.0/Should-I-Bunk-v1.0.apk" download="Should-I-Bunk-v1.0.apk">
+                <span>⬇️</span> DOWNLOAD APK
+              </a>
+              <a id="apk-github-btn" class="apk-gh-btn" href="https://github.com/Shrik1/should-i-bunk/releases/tag/v1.0" target="_blank" rel="noopener noreferrer">
+                <span>🐙</span> GITHUB ↗
+              </a>
+            </div>
+          </section>
         </div>
       </div>
     </div>
@@ -2597,9 +2668,11 @@
         }[ch]));
       }
 
-      const apkBtn = document.getElementById('apk-download-btn');
-      if (apkBtn && window.location.protocol === 'file:') {
-        apkBtn.style.display = 'none';
+      const apkQuickPill = document.getElementById('apk-quick-pill');
+      const apkCard = document.getElementById('apk-download-card');
+      if (window.location.protocol === 'file:') {
+        if (apkQuickPill) apkQuickPill.style.display = 'none';
+        if (apkCard) apkCard.style.display = 'none';
       }
 
       render(false);
