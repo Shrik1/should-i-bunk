@@ -1,5 +1,5 @@
-<!DOCTYPE html>
 <html lang="en" data-theme="cyan">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -7,7 +7,8 @@
   <title>Should I Bunk This Lecture? — Attendance Strategist</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --bg-outer: #ffb800;
@@ -79,7 +80,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       min-height: 100dvh;
@@ -116,6 +118,7 @@
         padding: 0;
         background: var(--bg-screen);
       }
+
       .phone-frame {
         max-width: 100%;
         min-height: 100dvh;
@@ -131,6 +134,7 @@
         padding: 26px 24px 36px;
         align-items: center;
       }
+
       .phone-frame {
         max-width: 1040px;
         border-radius: 32px;
@@ -154,16 +158,39 @@
     }
 
     @keyframes sirenPulse {
-      0%, 100% { opacity: 0; }
-      50% { opacity: 1; }
+
+      0%,
+      100% {
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 1;
+      }
     }
 
     @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px) rotate(-0.6deg); }
-      40% { transform: translateX(6px) rotate(0.6deg); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-6px) rotate(-0.6deg);
+      }
+
+      40% {
+        transform: translateX(6px) rotate(0.6deg);
+      }
+
+      60% {
+        transform: translateX(-4px);
+      }
+
+      80% {
+        transform: translateX(4px);
+      }
     }
 
     .shake {
@@ -180,9 +207,10 @@
     /* Top Header */
     .top-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 6px 8px;
     }
 
     .profile-pill {
@@ -238,6 +266,7 @@
       font-family: var(--font-body);
       font-size: 0.68rem;
       font-weight: 700;
+      text-decoration: none;
       cursor: pointer;
     }
 
@@ -324,8 +353,15 @@
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .theme-drawer-title {
@@ -360,7 +396,7 @@
     .theme-chip.active {
       background: #0b0b0e;
       color: #ffffff;
-      box-shadow: 0 2px 0 rgba(0,0,0,0.4);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
     }
 
     html[data-theme="dark"] .theme-chip.active {
@@ -407,23 +443,29 @@
         gap: 18px;
         align-items: start;
       }
+
       .col-stack {
         gap: 14px;
       }
+
       .theme-grid {
         grid-template-columns: repeat(6, 1fr);
       }
+
       .giant-verdict {
         font-size: 1.95rem;
       }
+
       .arcade-card {
         padding: 18px;
       }
+
       .hdr-icon-btn {
         height: 36px;
         padding: 0 11px;
         font-size: 0.76rem;
       }
+
       .profile-label {
         font-size: 0.82rem;
       }
@@ -495,9 +537,17 @@
       line-height: 1;
     }
 
-    .pct-badge-num.safe { color: var(--safe); }
-    .pct-badge-num.warn { color: var(--warn); }
-    .pct-badge-num.danger { color: var(--danger); }
+    .pct-badge-num.safe {
+      color: var(--safe);
+    }
+
+    .pct-badge-num.warn {
+      color: var(--warn);
+    }
+
+    .pct-badge-num.danger {
+      color: var(--danger);
+    }
 
     .pct-badge-tag {
       font-size: 0.56rem;
@@ -561,9 +611,17 @@
       border-color: #0b0b0e;
     }
 
-    .dot.safe { background: var(--safe); }
-    .dot.warn { background: var(--warn); }
-    .dot.danger { background: var(--danger); }
+    .dot.safe {
+      background: var(--safe);
+    }
+
+    .dot.warn {
+      background: var(--warn);
+    }
+
+    .dot.danger {
+      background: var(--danger);
+    }
 
     .add-pill-btn {
       border: 2px dashed currentColor;
@@ -581,8 +639,8 @@
       position: relative;
       background-color: var(--dark-card);
       background-image:
-        linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
       background-size: 22px 22px;
       border: 3px solid var(--ink);
       border-radius: 20px;
@@ -652,7 +710,7 @@
     }
 
     .edit-sub-btn {
-      border: 1.5px solid rgba(255,255,255,0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
       background: var(--dark-tile);
       color: var(--white);
       border-radius: 8px;
@@ -674,9 +732,20 @@
       flex-shrink: 0;
     }
 
-    .status-badge.safe { background: var(--safe); color: #0b0b0e; }
-    .status-badge.warn { background: var(--warn); color: #0b0b0e; }
-    .status-badge.danger { background: var(--danger); color: #ffffff; }
+    .status-badge.safe {
+      background: var(--safe);
+      color: #0b0b0e;
+    }
+
+    .status-badge.warn {
+      background: var(--warn);
+      color: #0b0b0e;
+    }
+
+    .status-badge.danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
 
     /* Arcade Segmented Block Meter */
     .block-meter {
@@ -697,19 +766,19 @@
     .meter-block.lit-safe {
       background: var(--safe);
       border-color: #7affaf;
-      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25);
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
     }
 
     .meter-block.lit-warn {
       background: var(--warn);
       border-color: #ffe066;
-      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25);
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
     }
 
     .meter-block.lit-danger {
       background: var(--danger);
       border-color: #ff857d;
-      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25);
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
     }
 
     .meter-block.target-mark {
@@ -762,9 +831,21 @@
       box-shadow: 0 1px 0 var(--ink);
     }
 
-    .arc-btn.bunk { background: #ff541f; color: #ffffff; }
-    .arc-btn.nav { background: var(--white); color: #0b0b0e; font-size: 0.95rem; }
-    .arc-btn.attend { background: #00f562; color: #0b0b0e; }
+    .arc-btn.bunk {
+      background: #ff541f;
+      color: #ffffff;
+    }
+
+    .arc-btn.nav {
+      background: var(--white);
+      color: #0b0b0e;
+      font-size: 0.95rem;
+    }
+
+    .arc-btn.attend {
+      background: #00f562;
+      color: #0b0b0e;
+    }
 
     /* Neobrutalist White Cards */
     .neo-card {
@@ -804,7 +885,11 @@
       flex-shrink: 0;
     }
 
-    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
 
     .slider-toggle {
       position: absolute;
@@ -828,11 +913,11 @@
       transition: 0.2s ease;
     }
 
-    .switch input:checked + .slider-toggle {
+    .switch input:checked+.slider-toggle {
       background: #ff541f;
     }
 
-    .switch input:checked + .slider-toggle::before {
+    .switch input:checked+.slider-toggle::before {
       transform: translateX(23px);
       background: #ffffff;
     }
@@ -1248,6 +1333,7 @@
       margin-top: 8px;
     }
 
+
     /* Toast & Modal */
     .toast {
       position: fixed;
@@ -1335,11 +1421,24 @@
       box-shadow: 0 2px 0 #0b0b0e;
     }
 
-    .m-btn.del { background: var(--danger); color: #ffffff; margin-right: auto; }
-    .m-btn.cancel { background: #e2e8f0; color: #0b0b0e; }
-    .m-btn.save { background: #00f562; color: #0b0b0e; }
+    .m-btn.del {
+      background: var(--danger);
+      color: #ffffff;
+      margin-right: auto;
+    }
+
+    .m-btn.cancel {
+      background: #e2e8f0;
+      color: #0b0b0e;
+    }
+
+    .m-btn.save {
+      background: #00f562;
+      color: #0b0b0e;
+    }
   </style>
 </head>
+
 <body>
   <div id="siren-overlay" class="siren-overlay"></div>
   <canvas id="confetti-canvas"></canvas>
@@ -1352,6 +1451,10 @@
         <div class="profile-label" id="header-rank-label">BUNK MASTER (SAFE)</div>
       </div>
       <div class="header-icons">
+        <a id="github-header-btn" class="hdr-icon-btn" href="https://github.com/Shrik1/should-i-bunk" target="_blank" rel="noopener noreferrer" title="Open GitHub Repository" aria-label="Open GitHub Repository">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GITHUB</span>
+        </a>
         <button id="formula-page-btn" class="hdr-icon-btn" type="button" title="How Attendance Is Calculated & Formula">
           <span>🧮</span>
           <span>FORMULA</span>
@@ -1360,8 +1463,10 @@
           <span class="theme-dot-preview"></span>
           <span>THEME</span>
         </button>
-        <button id="sound-toggle" class="hdr-icon-btn" type="button" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">🔊</button>
-        <button id="fx-test-btn" class="hdr-icon-btn" type="button" title="Trigger Alert/Confetti FX" aria-label="Trigger Vibe Check FX">⚡</button>
+        <button id="sound-toggle" class="hdr-icon-btn" type="button" title="Toggle Sound Effects"
+          aria-label="Toggle Sound Effects">🔊</button>
+        <button id="fx-test-btn" class="hdr-icon-btn" type="button" title="Trigger Alert/Confetti FX"
+          aria-label="Trigger Vibe Check FX">⚡</button>
       </div>
     </header>
 
@@ -1369,12 +1474,18 @@
     <section class="theme-drawer" id="theme-drawer" aria-label="Choose theme">
       <div class="theme-drawer-title">🎨 Pick Your Vibe</div>
       <div class="theme-grid" id="theme-grid">
-        <button type="button" class="theme-chip active" data-theme="cyan"><span class="swatch" style="background:#5ce1ff;"></span>Cyan</button>
-        <button type="button" class="theme-chip" data-theme="orange"><span class="swatch" style="background:#ff5c28;"></span>Orange</button>
-        <button type="button" class="theme-chip" data-theme="lime"><span class="swatch" style="background:#00f562;"></span>Lime</button>
-        <button type="button" class="theme-chip" data-theme="violet"><span class="swatch" style="background:#a77bff;"></span>Violet</button>
-        <button type="button" class="theme-chip" data-theme="gold"><span class="swatch" style="background:#ffd426;"></span>Gold</button>
-        <button type="button" class="theme-chip" data-theme="dark"><span class="swatch" style="background:#161822;"></span>Dark</button>
+        <button type="button" class="theme-chip active" data-theme="cyan"><span class="swatch"
+            style="background:#5ce1ff;"></span>Cyan</button>
+        <button type="button" class="theme-chip" data-theme="orange"><span class="swatch"
+            style="background:#ff5c28;"></span>Orange</button>
+        <button type="button" class="theme-chip" data-theme="lime"><span class="swatch"
+            style="background:#00f562;"></span>Lime</button>
+        <button type="button" class="theme-chip" data-theme="violet"><span class="swatch"
+            style="background:#a77bff;"></span>Violet</button>
+        <button type="button" class="theme-chip" data-theme="gold"><span class="swatch"
+            style="background:#ffd426;"></span>Gold</button>
+        <button type="button" class="theme-chip" data-theme="dark"><span class="swatch"
+            style="background:#161822;"></span>Dark</button>
       </div>
     </section>
 
@@ -1445,7 +1556,9 @@
           </div>
 
           <!-- Quick Above-the-Fold Mobile APK Download Bar -->
-          <a id="apk-quick-pill" class="apk-quick-pill" href="https://github.com/Shrik1/should-i-bunk/releases/download/v1.0/Should-I-Bunk-v1.0.apk" download="Should-I-Bunk-v1.0.apk">
+          <a id="apk-quick-pill" class="apk-quick-pill"
+            href="https://github.com/Shrik1/should-i-bunk/releases/download/v1.0/Should-I-Bunk-v1.0.apk"
+            download="Should-I-Bunk-v1.0.apk">
             <span>🤖 Android App (APK • 11.4 MB)</span>
             <span>⬇️ Download</span>
           </a>
@@ -1546,10 +1659,13 @@
               <span class="status-badge safe">v1.0</span>
             </div>
             <div class="apk-btn-row">
-              <a id="apk-direct-btn" class="apk-cta-btn" href="https://github.com/Shrik1/should-i-bunk/releases/download/v1.0/Should-I-Bunk-v1.0.apk" download="Should-I-Bunk-v1.0.apk">
+              <a id="apk-direct-btn" class="apk-cta-btn"
+                href="https://github.com/Shrik1/should-i-bunk/releases/download/v1.0/Should-I-Bunk-v1.0.apk"
+                download="Should-I-Bunk-v1.0.apk">
                 <span>⬇️</span> DOWNLOAD APK
               </a>
-              <a id="apk-github-btn" class="apk-gh-btn" href="https://github.com/Shrik1/should-i-bunk/releases/tag/v1.0" target="_blank" rel="noopener noreferrer">
+              <a id="apk-github-btn" class="apk-gh-btn" href="https://github.com/Shrik1/should-i-bunk/releases/tag/v1.0"
+                target="_blank" rel="noopener noreferrer">
                 <span>🐙</span> GITHUB ↗
               </a>
             </div>
@@ -1802,7 +1918,7 @@
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch {}
+        } catch { }
       }
 
       function isSchool() {
@@ -1901,7 +2017,7 @@
           if (AC) audioCtx = new AC();
         }
         if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
+          audioCtx.resume().catch(() => { });
         }
         return audioCtx;
       }
@@ -2632,7 +2748,7 @@
           try {
             await navigator.share({ title: 'Should I Bunk?', text });
             return;
-          } catch {}
+          } catch { }
         }
         try {
           await navigator.clipboard.writeText(text);
@@ -2679,4 +2795,5 @@
     })();
   </script>
 </body>
+
 </html>
