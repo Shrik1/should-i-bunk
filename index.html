@@ -1046,9 +1046,29 @@
     }
 
     .purple-pill-cta:active,
-    .reset-pill-btn:active {
+    .reset-pill-btn:active,
+    .apk-cta-btn:active {
       transform: translateY(2px);
       box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .apk-cta-btn {
+      width: 100%;
+      border: var(--border);
+      background: #00f562;
+      color: #0b0b0e;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      padding: 11px 14px;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
     }
 
     /* FORMULA & HOW IT'S CALCULATED PAGE */
@@ -1458,6 +1478,11 @@
             </button>
             <button id="reset-btn" class="reset-pill-btn" type="button">RESET</button>
           </div>
+
+          <!-- Download Android APK (opens GitHub Releases page) -->
+          <a id="apk-download-btn" class="apk-cta-btn" href="https://github.com/Shrik1/should-i-bunk/releases/latest" target="_blank" rel="noopener noreferrer">
+            <span>🤖</span> DOWNLOAD FOR ANDROID (APK) ↗
+          </a>
         </div>
       </div>
     </div>
@@ -2570,6 +2595,11 @@
           '"': '&quot;',
           "'": '&#39;'
         }[ch]));
+      }
+
+      const apkBtn = document.getElementById('apk-download-btn');
+      if (apkBtn && window.location.protocol === 'file:') {
+        apkBtn.style.display = 'none';
       }
 
       render(false);
